@@ -1,83 +1,21 @@
-pyspider [![Build Status]][Travis CI] [![Coverage Status]][Coverage]
-========
+# 结网 Jiewang
 
-A Powerful Spider(Web Crawler) System in Python.
+> Pyspider：Python 爬虫系统的经典架构标本，WebUI 编排、任务调度、PhantomJS 渲染、消息队列分层，影响一代爬虫框架设计。
 
-- Write script in Python
-- Powerful WebUI with script editor, task monitor, project manager and result viewer
-- [MySQL](https://www.mysql.com/), [MongoDB](https://www.mongodb.org/), [Redis](http://redis.io/), [SQLite](https://www.sqlite.org/), [Elasticsearch](https://www.elastic.co/products/elasticsearch); [PostgreSQL](http://www.postgresql.org/) with [SQLAlchemy](http://www.sqlalchemy.org/) as database backend
-- [RabbitMQ](http://www.rabbitmq.com/), [Redis](http://redis.io/) and [Kombu](http://kombu.readthedocs.org/) as message queue
-- Task priority, retry, periodical, recrawl by age, etc...
-- Distributed architecture, Crawl Javascript pages, Python 2.{6,7}, 3.{3,4,5,6} support, etc...
+本仓是 [binux/pyspider](https://github.com/binux/pyspider) 的社区保存性分叉（community preservation fork），定位为**老仓兼容维护**：底层更新、不重写、接口冻结，保上游分支可落。
 
-Tutorial: [http://docs.pyspider.org/en/latest/tutorial/](http://docs.pyspider.org/en/latest/tutorial/)  
-Documentation: [http://docs.pyspider.org/](http://docs.pyspider.org/)  
-Release notes: [https://github.com/binux/pyspider/releases](https://github.com/binux/pyspider/releases)  
+## 这是什么
 
-Sample Code 
------------
+- **原版完整保留**：原项目代码与历史原样保存，原版 README 见 [`docs/README-upstream*`](./docs/)。
+- **许可原样保留**：Apache-2.0，见 [LICENSE](./LICENSE) 与 [NOTICE](./NOTICE)。
+- **致谢**：原项目作者与贡献者名单见 [ACKNOWLEDGMENTS.md](./ACKNOWLEDGMENTS.md)。
+- 上游仓库已归档（archived）。本仓为社区保存性分叉，不做上游邀约。
 
-```python
-from pyspider.libs.base_handler import *
+## 为什么保存它
 
+经典爬虫在传统软件与 AI 系统转换过程中具有高价值：作为架构标本、兼容性基座与训练场素材持续可用。上游若复活，本仓按既定承诺体面归还并指向继任。
 
-class Handler(BaseHandler):
-    crawl_config = {
-    }
+## 上游
 
-    @every(minutes=24 * 60)
-    def on_start(self):
-        self.crawl('http://scrapy.org/', callback=self.index_page)
-
-    @config(age=10 * 24 * 60 * 60)
-    def index_page(self, response):
-        for each in response.doc('a[href^="http"]').items():
-            self.crawl(each.attr.href, callback=self.detail_page)
-
-    def detail_page(self, response):
-        return {
-            "url": response.url,
-            "title": response.doc('title').text(),
-        }
-```
-
-
-Installation
-------------
-
-* `pip install pyspider`
-* run command `pyspider`, visit [http://localhost:5000/](http://localhost:5000/)
-
-**WARNING:** WebUI is open to the public by default, it can be used to execute any command which may harm your system. Please use it in an internal network or [enable `need-auth` for webui](http://docs.pyspider.org/en/latest/Command-Line/#-config).
-
-Quickstart: [http://docs.pyspider.org/en/latest/Quickstart/](http://docs.pyspider.org/en/latest/Quickstart/)
-
-Contribute
-----------
-
-* Use It
-* Open [Issue], send PR
-* [User Group]
-* [中文问答](http://segmentfault.com/t/pyspider)
-
-
-TODO
-----
-
-### v0.4.0
-
-- [ ] a visual scraping interface like [portia](https://github.com/scrapinghub/portia)
-
-
-License
--------
-Licensed under the Apache License, Version 2.0
-
-
-[Build Status]:         https://img.shields.io/travis/binux/pyspider/master.svg?style=flat
-[Travis CI]:            https://travis-ci.org/binux/pyspider
-[Coverage Status]:      https://img.shields.io/coveralls/binux/pyspider.svg?branch=master&style=flat
-[Coverage]:             https://coveralls.io/r/binux/pyspider
-[Try]:                  https://img.shields.io/badge/try-pyspider-blue.svg?style=flat
-[Issue]:                https://github.com/binux/pyspider/issues
-[User Group]:           https://groups.google.com/group/pyspider-users
+- 原项目：https://github.com/binux/pyspider
+- 本分叉仅做保存与兼容维护，欢迎在上游继续参与贡献。
